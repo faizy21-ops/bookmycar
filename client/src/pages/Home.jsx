@@ -182,8 +182,6 @@ export default function Home() {
                   className={`process-step ${step === i ? 'open' : ''}`}
                   aria-expanded={step === i}
                   onClick={() => setStep(step === i ? -1 : i)}
-                  data-reveal
-                  style={{ '--d': i }}
                 >
                   <span className="n">0{i + 1}</span>
                   <div>
@@ -238,11 +236,17 @@ export default function Home() {
             </p>
             <div>
               {FAQS.map(([q, a], i) => (
-                <div key={q} className={`faq-item ${faq === i ? 'open' : ''}`} data-reveal style={{ '--d': i }}>
-                  <button className="faq-q" aria-expanded={faq === i} onClick={() => setFaq(faq === i ? -1 : i)}>
+                <div key={q} className={`faq-item ${faq === i ? 'open' : ''}`}>
+                  <button
+                    type="button"
+                    className="faq-q"
+                    aria-expanded={faq === i}
+                    aria-controls={`faq-answer-${i}`}
+                    onClick={() => setFaq(faq === i ? -1 : i)}
+                  >
                     {q} <Plus size={22} strokeWidth={1.5} />
                   </button>
-                  <div className="faq-a"><div><p>{a}</p></div></div>
+                  <div className="faq-a" id={`faq-answer-${i}`} aria-hidden={faq !== i}><div><p>{a}</p></div></div>
                 </div>
               ))}
             </div>
